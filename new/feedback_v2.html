@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма обратной связи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 40px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 45%, #d06cc3 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .55;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 420px;
+            height: 420px;
+            background: #ff9a9e;
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            width: 380px;
+            height: 380px;
+            background: #4facfe;
+            bottom: -140px;
+            right: -90px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 620px;
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 30px 70px rgba(60, 30, 120, .35);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: floatIn .6s ease;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 60%, #a4508b 100%);
+            color: #fff;
+            padding: 34px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, .22);
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 30px;
+            padding: 5px 16px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .form-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            opacity: .92;
+        }
+
+        form {
+            padding: 34px 34px 20px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: #5a5f7a;
+            margin-bottom: 8px;
+            letter-spacing: .3px;
+        }
+
+        .field label .req {
+            color: #e74c3c;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap .icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a2a7c9;
+            font-size: 15px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px 13px 40px;
+            border: 2px solid #e9ebf5;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: #333;
+            background: #f8f9ff;
+            outline: none;
+            transition: border-color .25s, box-shadow .25s, background-color .25s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #764ba2;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, .14);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        fieldset {
+            border: 2px dashed #d6d9f0;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            background: #fafbff;
+        }
+
+        legend {
+            font-weight: 700;
+            font-size: 13px;
+            color: #5a5f7a;
+            padding: 0 10px;
+            letter-spacing: .3px;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #4a4e6b;
+            background: #fff;
+            border: 1px solid #e9ebf5;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: border-color .2s, box-shadow .2s, transform .2s;
+        }
+
+        .radio-group label:hover {
+            border-color: #a78bfa;
+            transform: translateY(-1px);
+        }
+
+        .radio-group label:has(input:checked) {
+            border-color: #764ba2;
+            box-shadow: 0 4px 14px rgba(118, 75, 162, .18);
+            background: #f6f1ff;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #764ba2;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .file-drop {
+            background: #f8f9ff;
+            border: 2px dashed #b9c1f2;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            transition: border-color .3s, background-color .3s, transform .2s;
+        }
+
+        .file-drop:hover {
+            border-color: #764ba2;
+            background: #f2f0ff;
+        }
+
+        .file-drop .file-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: #5a5f7a;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .file-drop .file-hint {
+            font-size: 12px;
+            color: #a2a7c9;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            font-size: 13px;
+            cursor: pointer;
+            width: 100%;
+            color: #666;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            margin-right: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: filter .2s, transform .2s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: linear-gradient(135deg, #eef3ff, #f6f1ff);
+            border: 1px solid #cfd6f4;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+        }
+
+        .consent label {
+            font-size: 13.5px;
+            color: #4a4e6b;
+            line-height: 1.5;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 60%, #a4508b 100%);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(102, 126, 234, .45);
+            transition: transform .2s, box-shadow .25s, filter .2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(102, 126, 234, .55);
+            filter: brightness(1.06);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px) scale(.99);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, .4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 0 30px 26px;
+            font-size: 12px;
+            color: #a2a7c9;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <span class="badge">Обратная связь</span>
+            <h1>Форма обратной связи</h1>
+            <p>Мы будем рады услышать ваше мнение</p>
+        </div>
+
+        <form action="https://httpbin.org/post" method="post" enctype="multipart/form-data">
+
+            <div class="field">
+                <label for="fio">ФИО <span class="req">*</span></label>
+                <div class="input-wrap">
+                    <span class="icon">&#128100;</span>
+                    <input type="text" id="fio" name="fio" placeholder="Иванов Иван Иванович" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <div class="input-wrap">
+                    <span class="icon">&#9993;</span>
+                    <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+                </div>
+            </div>
+
+            <fieldset>
+                <legend>Откуда вы узнали о нас? <span class="req">*</span></legend>
+                <div class="radio-group">
+                    <label><input type="radio" name="source" value="advert" required> Реклама</label>
+                    <label><input type="radio" name="source" value="internet"> Интернет</label>
+                    <label><input type="radio" name="source" value="friends"> Рекомендация друзей</label>
+                    <label><input type="radio" name="source" value="other"> Другое</label>
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <label for="type">Тип обращения <span class="req">*</span></label>
+                <select id="type" name="type" required>
+                    <option value="" selected disabled>— выберите тип —</option>
+                    <option value="complaint">Жалоба</option>
+                    <option value="proposal">Предложение</option>
+                    <option value="question">Вопрос</option>
+                    <option value="thanks">Благодарность</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="message">Текст сообщения <span class="req">*</span></label>
+                <textarea id="message" name="message" placeholder="Опишите вашу проблему или предложение..." required></textarea>
+            </div>
+
+            <div class="field file-drop">
+                <span class="file-title">&#128206; Вложения</span>
+                <span class="file-hint">PDF, DOC, JPG до 10 МБ</span>
+                <input type="file" id="attachment" name="attachment">
+            </div>
+
+            <div class="consent">
+                <input type="checkbox" id="consent" name="consent" value="yes" required>
+                <label for="consent">Даю согласие на обработку персональных данных в соответствии с политикой конфиденциальности</label>
+            </div>
+
+            <button type="submit" class="btn-submit">Отправить</button>
+        </form>
+        <footer>Поля, отмеченные символом *, обязательны для заполнения</footer>
+    </div>
+</body>
+</html>
